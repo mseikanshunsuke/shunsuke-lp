@@ -2166,6 +2166,11 @@
   .store-profile-cta.store-profile-cta--nav:hover { background: #f7ecd2; }
   .store-profile-cta.store-profile-cta--nav:focus-visible { outline-color: #edf9ff; }
 
+  @media (min-width: 769px) {
+    .store-profile-entry { padding-inline: 0; }
+    .store-profile-entry .store-profile-cta { width: 80%; }
+  }
+
   @media (max-width: 1400px) {
     .site-nav .nav-schedule-btn { display: none; }
   }
@@ -2208,7 +2213,7 @@
 </button>
 <a class="nav-logo" href="#hero">SHUNSUKE</a>
 <div class="nav-actions">
-<a class="store-profile-cta store-profile-cta--nav" href="https://tokyo-m-seikan.com/honten/therapist/48" data-cta-action="navigate" data-cta-location="header" data-cta-id="store-profile-nav">東京M性感ホームページ</a>
+<a id="store-profile-nav" class="store-profile-cta store-profile-cta--nav" href="https://tokyo-m-seikan.com/honten/therapist/48" data-cta-action="navigate" data-cta-location="header" data-cta-id="store-profile-nav">東京M性感ホームページ</a>
 <a class="nav-dm-btn" href="#" onclick="document.getElementById('dmModal').classList.add('active'); return false;" data-cta-location="header" data-cta-id="nav-dm">
 <svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="14"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
       DMご予約はこちら
@@ -2234,7 +2239,7 @@
 </nav>
 </header>
 <div class="store-profile-entry">
-<a class="store-profile-cta" href="https://tokyo-m-seikan.com/honten/therapist/48" data-cta-action="navigate" data-cta-location="page_top" data-cta-id="store-profile-top">東京M性感ホームページ</a>
+<a id="store-profile-top" class="store-profile-cta" href="https://tokyo-m-seikan.com/honten/therapist/48" data-cta-action="navigate" data-cta-location="page_top" data-cta-id="store-profile-top">東京M性感ホームページ</a>
 <p>シュンスケの公式プロフィールに移動します。</p>
 </div>
 <!-- パンくず -->
@@ -3195,7 +3200,7 @@
 <span class="section-label">Profile</span>
 <h2>シュンスケはどんな<em>セラピスト？</em></h2>
 <p class="section-lead">昼は事業経営、夜は東京M性感の正規キャストとして活動する「二足のわらじ」のセラピストです。プロフィール・得意プレイ・実績の詳細は以下の通りです。</p>
-<a class="store-profile-cta" href="https://tokyo-m-seikan.com/honten/therapist/48" data-cta-action="navigate" data-cta-location="profile" data-cta-id="store-profile-section">東京M性感ホームページ</a>
+<a id="store-profile-section" class="store-profile-cta" href="https://tokyo-m-seikan.com/honten/therapist/48" data-cta-action="navigate" data-cta-location="profile" data-cta-id="store-profile-section">東京M性感ホームページ</a>
 <div class="divider"></div>
 <div class="profile-grid">
 <div class="profile-photo-wrap">
@@ -3569,6 +3574,12 @@
       if (typeof gtag === 'function') { gtag('event', name, params || {}); }
     }
 
+    // 店舗プロフィールの4か所を、GA4の速報でも区別する。
+    document.addEventListener('click', function(event){
+      var link = event.target.closest('a[id^="store-profile-"][data-cta-action="navigate"]');
+      if (link) track(link.id.replace(/-/g, '_') + '_click');
+    });
+
     // 相談先クリックとDM表示は finishing.js の共通処理で計測します。
 
     // ナビの出勤予定ボタン（ページ内の #shift へジャンプ。外部公式ページへの送客は schedule_click 側で計測）
@@ -3654,7 +3665,7 @@
 <span>© 2026 SHUNSUKE · 東京M性感 正規キャスト<br/>
     18歳未満の方はご利用いただけません。</span>
 <span>
-<a href="https://tokyo-m-seikan.com/honten/therapist/48" data-cta-action="navigate" data-cta-location="footer" data-cta-id="store-profile-footer">東京M性感ホームページ</a>
+<a id="store-profile-footer" href="https://tokyo-m-seikan.com/honten/therapist/48" data-cta-action="navigate" data-cta-location="footer" data-cta-id="store-profile-footer">東京M性感ホームページ</a>
       ·
       <a href="https://x.com/Shunver7" target="_blank">X (Twitter)</a>
       ·

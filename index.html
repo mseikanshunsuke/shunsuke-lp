@@ -342,7 +342,7 @@
     .voice-like-btn.liked .vlb-heart { fill: var(--gold); stroke: var(--gold); }
     .voice-card .voice-like-btn { margin-top: 0.9rem; }
 
-    /* ─── TOP AWARD RIBBON（ページ最上部の投票告知帯・タップで#voice-awardへ） ─── */
+    /* ─── TOP AWARD RIBBON（結果発表から受賞音声へ） ─── */
     .top-award-ribbon {
       position: absolute;
       top: 81px; /* 固定ナビの実測高（デスクトップ）。ヒーローの上余白128px内に収まる（帯の高さは約42px） */
@@ -402,7 +402,7 @@
       .top-award-ribbon::after, .tar-heart { animation: none; }
     }
 
-    /* ─── VOICE AWARD（2026 ベストサンプルボイス投票の告知帯） ─── */
+    /* ─── VOICE AWARD（2026 ベストサンプルボイスの結果発表帯） ─── */
     .voice-award {
       display: flex;
       align-items: center;
@@ -2101,6 +2101,12 @@
   body.u-home { padding-top: var(--r-nav-expanded); }
   .breadcrumb-top { position: static; }
   .top-award-ribbon { position: relative; inset: auto; }
+  .tar-main span { color: var(--gold-light); }
+  @media (max-width: 768px) {
+    .tar-main { text-align: center; line-height: 1.6; letter-spacing: 0.02em; }
+    .tar-main span { display: block; font-size: 1.1em; }
+    .top-award-ribbon .tar-heart { display: none; }
+  }
 
   .store-profile-entry {
     padding: clamp(1rem, 4vw, 1.75rem) 5%;
@@ -2249,12 +2255,12 @@
 <li aria-current="page">シュンスケ</li>
 </ol>
 </nav>
-<!-- 2026 ベストサンプルボイス投票（トップ帯・タップで投票欄へ） -->
-<a class="top-award-ribbon" href="#voice-award" id="topAwardRibbon">
-<span class="tar-year">2026</span>
+<!-- 2026 ベストサンプルボイス結果発表 -->
+<a class="top-award-ribbon" href="#voice-otsukare" id="topAwardRibbon">
+<span class="tar-year">2026年</span>
 <span aria-hidden="true" class="tar-heart"><svg aria-hidden="true" height="15" viewbox="0 0 24 24" width="15"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" fill="currentColor"></path></svg></span>
-<span class="tar-main">ベストサンプルボイス投票、開催中</span>
-<span class="tar-sub">— 気に入った声に ♡ を</span>
+<span class="tar-main">ベストサンプルボイスは<span>「お疲れさま」に決まりました</span></span>
+<span class="tar-sub">聴きに行く</span>
 <span aria-hidden="true" class="tar-arrow">▸</span>
 </a>
 <!-- NAV DRAWER（左上メニュー） -->
@@ -2522,7 +2528,7 @@
 <span class="section-label">Voice Sample</span>
 <h2>声を、<em>聴いてみてください</em></h2>
 <p class="section-lead">「声だけでリピートしたくなる」と評判のハイパーイケボ。文字では伝わらない魅力を、ぜひ貴方の耳で。</p>
-<!-- 2026 ベストサンプルボイス投票の告知 -->
+<!-- 2026 ベストサンプルボイスの結果発表 -->
 
 <h3 class="r-voice-heading">最初に聴いてほしい、3つの声</h3><div class="voice-grid">
 <div class="voice-card"><span aria-hidden="true" class="r-voice-number">01</span>
@@ -2543,7 +2549,7 @@
 
 
 
-<div class="voice-card"><span aria-hidden="true" class="r-voice-number">03</span>
+<div class="voice-card" id="voice-otsukare" tabindex="-1"><span aria-hidden="true" class="r-voice-number">03</span>
 <button aria-label="お疲れさまを再生" aria-pressed="false" class="voice-icon u-audio-play" type="button"><svg aria-hidden="true" height="22" viewbox="0 0 24 24" width="22"><path d="M9 5v14l11-7z" fill="currentColor"></path></svg></button>
 <div class="voice-title">お疲れさま</div><p class="r-voice-description">ひと息つきたいときに。</p>
 <audio controls="" data-voice-group="お疲れさま" data-voice-id="otsukare" preload="none">
@@ -2750,8 +2756,8 @@
 </details><div class="voice-award" id="voice-award">
 <span class="voice-award-badge">2026</span>
 <div class="voice-award-body">
-<strong class="voice-award-title"><span aria-hidden="true" class="voice-award-heart"><svg aria-hidden="true" height="18" viewbox="0 0 24 24" width="18"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" fill="currentColor"></path></svg></span>ベストサンプルボイス投票、開催中</strong>
-<span class="voice-award-desc">気に入った声に ♡（いいね）を押してください。いいねの数で、2026年のベストサンプルボイスが決まります。投票よろしくお願いします！</span>
+<strong class="voice-award-title"><span aria-hidden="true" class="voice-award-heart"><svg aria-hidden="true" height="18" viewbox="0 0 24 24" width="18"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" fill="currentColor"></path></svg></span>ベストサンプルボイスは「お疲れさま」に決まりました</strong>
+<span class="voice-award-desc">投票ありがとうございました。<a href="#voice-otsukare" style="color: inherit; text-decoration: underline;">「お疲れさま」を聴く</a></span>
 </div>
 </div>
 </div>
@@ -3559,7 +3565,7 @@
       });
     })();
 
-    // トップ帯（ベストサンプルボイス投票）のタップ
+    // トップ帯（ベストサンプルボイス結果発表）のタップ
     var awardRibbon = document.getElementById('topAwardRibbon');
     if (awardRibbon) awardRibbon.addEventListener('click', function(){
       track('award_banner_click', { source: 'top_ribbon' });
@@ -4624,7 +4630,7 @@
       {"id":"content_reaction","keys":["ボイス","官能小説","ツイキャス","用語集","用語解説","専門用語","声きいた","声聞いた","今日のキャス","キャス見","キャス聴","キャスよかっ",{"re":"キャス(?!ト)","w":2,"len":3},"きゃす","配信","小説","声聴いた","聴いた","聴きました","聞きました","聴いてる","聞いてる","聴いてます","聞いてます","聴いてきた","聞いてきた","聴きに","サンプル","デモ","体験デモ","新作","新しいの","新しいやつ","^新しい$","レパートリー","投稿","ポスト","ツイート","固定コメ","アーカイブ","動画","ニヤけ","にやけ","ニヤニヤ","にやにや","音声","聴くね","聞くね","聴こ$","聞こ$","また聞こ","また聴こ","ボイスサンプル","シミュレーション","シュミレーション","シュミレ","シミュレ","^聞きました$","^聞いたよ$","^聞いた$","ボイス聞","サンプル聞","声聞い"],"answer":["聴いてくれて（見てくれて）ありがと。そう言ってもらえると、作った甲斐がある。","声のサンプルはこのページに置いてあるから、好きな時に聴きに来て。","感想はDMで直接くれたら全部読むよ。ニヤけるのは、もう許して（笑）。"],"p":6,"t":"ボイス・配信の感想","alt":[["聴いてくれてありがと。何度でも来ていいよ。"],["ありがと。"]],"chat":true},
       {"id":"tools","keys":["パドル","鞭","ムチ","一本鞭","蝋燭","ろうそく","ロウソク","口枷","首輪","媚薬","ボンテージ","バスローション","アフターボイス","どんな道具","道具って","道具","好きな道具","目隠し","拘束具","叩かれ","叩いて","お尻叩","鞭は","鞭って","鞭で","痛いですか","痛いの$","痛そう","迷い中","迷ってる","迷ってます","痛くない","痛くありません","痛くないですか","痛くないの","痛いかな","^痛い$"],"answer":["パドルは平たい板で軽くお尻を叩く道具。首輪・口枷・鞭とかの拘束具系、超低温ろうそく、媚薬なんかもある。","目隠し・拘束・スパンキングあたりは無料オプション。超低温ろうそく（¥2,000）や媚薬（¥3,000）、おれ限定の一本鞭（¥2,000）とかは有料オプション。","気になる道具や迷ってるものがあったら、DMで相談してみて。詳しく案内するよ。ページ下の用語解説にもまとまってるよ。"],"p":5,"t":"道具・オプション"},
       {"id":"shift","showShift":true,"keys":["シフト教えて","シフト知りたい","シフト見たい","出勤教えて","出勤日教えて","出勤日知りたい","予定教えて","シフト","出勤","出勤日","何曜日","いつ空いて","いつなら","スケジュール","予定は","予定教え","空いてる日","空いてる","空いて","平日","昼間出勤","来月","今月","出勤して","出勤する","いつ出勤","出勤いつ","いつ会える","いつ会え","会える日"],"answer":["直近の出勤予定は、このページの「出勤予定」の欄にまとめてあるよ。最新の空き状況は、その欄の「公式ページで空き状況を見る」から確認できる。","シフトに載ってない日でも、希望日があればDMで相談してみて。","予定が合わない時期は、テレフォンコースって手もあるよ。"],"p":5,"t":"シフト・出勤日"},
-      {"id":"voice_award","keys":["いいね","ベストサンプルボイス","ベストボイス","投票","表彰"],"answer":["声サンプルに♡（いいね）を付けられるようにしたよ。いいねの数は♡の横に出ていて、その数で2026年のベストサンプルボイスを決める。","気に入った声があったら、声サンプルの欄で♡を押してみて。同じ端末からは1本につき1回で、取り消しもできる。全部に押してもOK。"],"p":5,"t":"ベストサンプルボイス投票"},
+      {"id":"voice_award","keys":["いいね","ベストサンプルボイス","ベストボイス","投票","表彰"],"answer":["2026年のベストサンプルボイスは「お疲れさま」に決まったよ。投票ありがとう。","「最初に聴いてほしい、3つの声」の3つ目で聴けるよ。"],"p":5,"t":"ベストサンプルボイス投票"},
       {"id":"meta_surprise","keys":["返事きた","返事来た","自動返信","公式line","botっぽ","ボットっぽ","返しみたい","返事くる","返事ある","返事する","返事嬉し","返事うれし","返事ありがと","aiの","aiが","aiって","aiか","aiなの","aiさん","aiだ","aiレパ","人工","届いてる","届いた","読んでる","進化して","レパートリー増","増えてる","増えた","お返事","返事$","返信$","返信きた","反応してくれ","現実の人","実在する","実在の"],"answer":["お、ちゃんと届いてるよ（笑）。ここは、よくある質問におれの言葉ですぐ答えられるように用意してる窓口。","型どおりに見えたらごめんね。生のおれと話したくなったら、DMに来てくれたらちゃんとおれが返すよ。"],"p":5,"t":"これって自動返信？","alt":[["うん、ちゃんと届いてる。"],["（笑）届いてるよ。"]],"chat":true},
       {"id":"who_sees","keys":["誰から","誰が見","誰に見られ","匿名です","バレずに聞け","本人から見","本人も見","本人見","本人が見","見てるの","見られるの","読まれ","本人も読","見てます","読んでます","見てる？","ここの会話","この会話","会話って本人","会話は本人"],"answer":["ここでは、お名前や連絡先を入力せずに質問してね。","お名前や連絡先が必要になる予約の相談は、DMでどうぞ。"],"p":5,"t":"この会話は誰が見てる？"},
       {"id":"aizuchi","keys":["^うん$","^うんうん$","^はい$","^はーい$","^はぁい$","^そうする$","^そうします$","^そーなの$","^そうなの$","^そうなんだ$","^そうなんですね$","^あー$","^あ$","^え$","^えー$","^へー$","^ふーん$","^ほー$","^そう$","^そうそう$","^だね$","^ね$","^うむ$","^おけ$","^おっけー$","^おっけ$","^りょ$","^おう$","^うい$","^そだね$","^そうだね$","^うんそうだね$","^はいはい$","^まあね$","^まぁね$","^そんなに$","^こう$","^素直に","^はいよ$","^ほい$","^良かった$","^よかった$","^うんうんうん$","^なるほどね$","^ですね$","^そうですね$","^そうね$","^よし$","^いいよ$","^いいね$","^おっけい$","^うぃ$","^ん$","^んー$","^うーん$","^え？$","^えっ$","^ほんと$","^ほんとに$","^まじ$","^マジ$","^まじで$","あっというま","^了$","^そーだね$","^うんそーだね$","^そうなのですね$","^そうなんだね$","^あーうん$","^ううん$","^わかる$","^知ってる$","^しってる$","^えーっと$","^えっと$","^はぁ$","^はぁー$","^うー$","^どういたしまして$","^うんうん笑$","^そーね$","^いいょ$","^ゆっくりだよ$","^そうなのね$","^本当$","^ほんとう$","^本当笑$"],"answer":["うん。"],"alt":[["（笑）うん。"],["うん。"]],"p":1,"t":"相づち","chat":true},
